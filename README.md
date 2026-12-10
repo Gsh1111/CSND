@@ -1,25 +1,55 @@
 # CSND
 
-**No One-Size-Fits-All: Context-Shaped Neuronal Differentiation for Fully Spike-Driven LLM Conversion**
+<div align="center">
 
-Sihang Guo, Chenlin Zhou, Jiaqi Wang, Qingyan Meng, Zhengyu Ma
+<h2>No One-Size-Fits-All: Context-Shaped Neuronal Differentiation<br>
+for Fully Spike-Driven LLM Conversion</h2>
 
-**AAAI 2027**
+<p>
+Sihang Guo · Chenlin Zhou · Jiaqi Wang · Qingyan Meng · Zhengyu Ma
+</p>
 
-**arXiv** · [**PyTorch**](https://pytorch.org/) · [**MIT License**](LICENSE)
+<h3>AAAI 2027</h3>
 
-Official reference implementation of Context-Shaped Neuronal Differentiation (CSND).
+[![AAAI](https://img.shields.io/badge/AAAI-2027-3466a5)](https://aaai.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.1+-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-CSND groups compatible instances of a nonlinear primitive using their input
-distributions and downstream sensitivity. CAGN distributes a limited branch
-budget across the input domain, and BitWeave decodes bounded-order spike
-co-occurrences at a fixed time horizon. CATN supports intermediate
-representations. Circuit-aware joint refinement tunes the participating
-populations against ANN module outputs.
+<p><em>Context-specific neuronal differentiation for few-step ANN-to-SNN conversion.</em></p>
 
-![CSND conversion framework from Figure 2](assets/framework.png)
+<img src="assets/framework.png" width="100%" alt="CSND conversion framework">
 
-*Figure 2 from the paper. The CSND conversion framework.*
+<p><em>Overview of the CSND conversion framework.</em></p>
+
+</div>
+
+## Overview
+
+This repository provides the official reference implementation of
+**Context-Shaped Neuronal Differentiation (CSND)**, an offline
+ANN-to-SNN conversion framework that specializes spiking neurons
+according to their computational contexts.
+
+CSND consists of four complementary components:
+
+- **Context-wise Grouping:** Groups compatible primitive instances
+  by input distribution and downstream sensitivity.
+- **Spatial Differentiation:** CAGN allocates finite branch capacity
+  according to context-dependent approximation demands.
+- **Temporal Differentiation:** BitWeave enriches spike decoding
+  through bounded-order temporal co-occurrences.
+- **Circuit-aware Coordination:** Joint refinement calibrates
+  interacting populations within composed nonlinear modules.
+
+## Highlights
+
+- **Few-step conversion:** Operates with only 8 simulation time steps.
+- **High fidelity:** Within 0.12 percentage points of the ANN mean
+  accuracy across four Qwen3.5 scales.
+- **Context-aware efficiency:** Outperforms Global-FS at 16 time
+  steps by 0.98 percentage points on average.
+- **Scalability:** Evaluated on models ranging from 2B to 27B parameters.
 
 ## Quick Start
 
