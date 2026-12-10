@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77", "wheel", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csnd-reference"
+version = "0.1.0"
+description = "Context-Shaped Neuronal Differentiation for Fully Spike-Driven LLM Conversion (AAAI 2027)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["torch>=2.1"]
+
+[tool.setuptools]
+packages = ["csnd"]
